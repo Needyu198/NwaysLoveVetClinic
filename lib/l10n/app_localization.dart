@@ -100,7 +100,6 @@ class AppLocalization {
     'Remind': 'သတိပေးရန်',
     'Cancel': 'ပယ်ဖျက်ရန်',
     'Clinic Information': 'ဆေးခန်း အချက်အလက်',
-    'Doctor Profiles': 'ဆရာဝန်များ',
     'Categories': 'အမျိုးအစားများ',
     'Open today': 'ယနေ့ ဖွင့်သည်',
     'Doctor Profiles': 'တိရစ္ဆာန်ဆရာဝန်များ',

@@ -227,8 +227,9 @@ class _ClinicChatOverlayState extends State<_ClinicChatOverlay> {
                     child: const SizedBox(
                       width: 60,
                       height: 60,
-                      child: Tooltip(
-                        message: 'Clinic Assistant',
+                      child: Semantics(
+                        label: 'Clinic Assistant',
+                        button: true,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -269,36 +270,84 @@ class _ClinicChatOverlayState extends State<_ClinicChatOverlay> {
   }
 }
 
-class _LanguageMenu extends StatelessWidget {
+class _LanguageMenu extends StatefulWidget {
   const _LanguageMenu();
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white.withValues(alpha: 0.94),
-    elevation: 3,
-    borderRadius: BorderRadius.circular(22),
-    child: PopupMenuButton<String>(
-      tooltip: context.tr('Language'),
-      onSelected: LocaleSettings.instance.setLanguage,
-      itemBuilder: (context) => [
-        PopupMenuItem(value: 'en', child: Text(context.tr('English'))),
-        PopupMenuItem(value: 'my', child: Text(context.tr('Myanmar'))),
-      ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.language_rounded, size: 18),
-            const SizedBox(width: 6),
-            Text(
-              LocaleSettings.instance.locale.languageCode == 'my'
-                  ? 'မြန်မာ'
-                  : 'EN',
-              style: const TextStyle(fontWeight: FontWeight.w700),
+  State<_LanguageMenu> createState() => _LanguageMenuState();
+}
+
+class _LanguageMenuState extends State<_LanguageMenu> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = LocaleSettings.instance.locale.languageCode;
+    return Material(
+      color: Colors.white.withValues(alpha: 0.96),
+      elevation: 3,
+      borderRadius: BorderRadius.circular(18),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.language_rounded, size: 18),
+                  const SizedBox(width: 6),
+                  Text(
+                    languageCode == 'my' ? 'မြန်မာ' : 'EN',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    _expanded ? Icons.expand_less : Icons.expand_more,
+                    size: 18,
+                  ),
+                ],
+              ),
             ),
+          ),
+          if (_expanded) ...[
+            const Divider(height: 1),
+            _languageOption(context, 'en', context.tr('English'), languageCode),
+            _languageOption(context, 'my', context.tr('Myanmar'), languageCode),
           ],
-        ),
+        ],
+      ),
+    );
+  }
+
+  Widget _languageOption(
+    BuildContext context,
+    String code,
+    String label,
+    String selectedCode,
+  ) => InkWell(
+    onTap: () {
+      setState(() => _expanded = false);
+      LocaleSettings.instance.setLanguage(code);
+    },
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 18,
+            child: code == selectedCode
+                ? const Icon(Icons.check_rounded, size: 16)
+                : null,
+          ),
+          const SizedBox(width: 6),
+          Text(label),
+        ],
       ),
     ),
   );
