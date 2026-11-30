@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 
 class PetOwnerNavBar extends StatelessWidget {
   const PetOwnerNavBar({
@@ -41,28 +42,28 @@ class PetOwnerNavBar extends StatelessWidget {
               children: [
                 _NavTabButton(
                   assetPath: pawIconAsset,
-                  label: 'My Pets',
+                  label: context.tr('My Pets'),
                   selected: selectedItem == PetOwnerNavItem.pets,
                   onTap: onPetsTap,
                   iconSize: 34,
                 ),
                 _NavTabButton(
                   assetPath: medicalIconAsset,
-                  label: 'Clinic',
+                  label: context.tr('Clinic'),
                   iconSize: 34,
                   selected: selectedItem == PetOwnerNavItem.appointments,
                   onTap: onAppointmentsTap,
                 ),
                 _NavTabButton(
                   assetPath: basketIconAsset,
-                  label: 'Products',
+                  label: context.tr('Products'),
                   selected: selectedItem == PetOwnerNavItem.shop,
                   onTap: onShopTap,
                   iconSize: 32,
                 ),
                 _NavTabButton(
                   assetPath: profileIconAsset,
-                  label: 'Profile',
+                  label: context.tr('Profile'),
                   selected: selectedItem == PetOwnerNavItem.profile,
                   onTap: onProfileTap,
                   iconSize: 34,

@@ -12,6 +12,7 @@ import 'doctor_auth_api.dart';
 import 'pet_owner_auth_api.dart';
 import 'system_admin_auth_api.dart';
 import 'staff_auth_api.dart';
+import '../l10n/app_localization.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({
@@ -139,11 +140,11 @@ class LoginActionButton extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => _showSignInPanel(context),
-        child: const Center(
+        child: Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              'Log in',
+              context.tr('Log in'),
               style: TextStyle(
                 color: LoginPage.textColor,
                 fontSize: 28,
@@ -277,8 +278,9 @@ class _SignInFormState extends State<SignInForm> {
 
     if (username.isEmpty || password.isEmpty) {
       setState(() {
-        _errorMessage =
-            'Enter your email, username, or phone number and password.';
+        _errorMessage = context.tr(
+          'Enter your email, username, or phone number and password.',
+        );
       });
       return;
     }
@@ -350,10 +352,12 @@ class _SignInFormState extends State<SignInForm> {
 
   @override
   Widget build(BuildContext context) {
-    final contactLabel = _usePhoneNumber ? 'Phone Number' : 'Email or Username';
+    final contactLabel = context.tr(
+      _usePhoneNumber ? 'Phone Number' : 'Email or Username',
+    );
     final contactHint = _usePhoneNumber
-        ? 'Enter your phone number'
-        : 'Enter your Email or Username';
+        ? context.tr('Enter your phone number')
+        : context.tr('Enter your Email or Username');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -372,9 +376,9 @@ class _SignInFormState extends State<SignInForm> {
           suffixIcon: _usePhoneNumber
               ? Icons.mail_outline_rounded
               : Icons.phone_iphone_rounded,
-          suffixTooltip: _usePhoneNumber
-              ? 'Use email or username'
-              : 'Use phone number',
+          suffixTooltip: context.tr(
+            _usePhoneNumber ? 'Use email or username' : 'Use phone number',
+          ),
           onSuffixPressed: () {
             setState(() {
               _usePhoneNumber = !_usePhoneNumber;
@@ -382,11 +386,11 @@ class _SignInFormState extends State<SignInForm> {
           },
         ),
         const SizedBox(height: 24),
-        const SignInLabel('Password'),
+        SignInLabel(context.tr('Password')),
         const SizedBox(height: 10),
         SignInTextField(
           controller: _passwordController,
-          hintText: 'Enter your password',
+          hintText: context.tr('Enter your password'),
           obscureText: true,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) {
@@ -428,8 +432,8 @@ class _SignInFormState extends State<SignInForm> {
                       color: Colors.white,
                     ),
                   )
-                : const Text(
-                    'Sign In',
+                : Text(
+                    context.tr('Sign In'),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w400,
@@ -460,8 +464,8 @@ class _SignInFormState extends State<SignInForm> {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text(
-              'Forgot password?',
+            child: Text(
+              context.tr('Forgot password?'),
               style: TextStyle(
                 fontSize: 18,
                 decoration: TextDecoration.underline,

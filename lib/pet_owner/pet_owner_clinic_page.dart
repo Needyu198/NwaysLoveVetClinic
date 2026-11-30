@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 
 import '../data/clinic_directory.dart';
 import 'appointment_booking_page.dart';
@@ -98,13 +99,13 @@ class PetOwnerClinicPage extends StatelessWidget {
                     children: [
                       const _ClinicPageHeader(),
                       const SizedBox(height: 20),
-                      const _ClinicInfoCard(),
+                      _ClinicInfoCard(),
                       const SizedBox(height: 34),
-                      const _SectionHeading('Doctor Profiles'),
+                      _SectionHeading(context.tr('Doctor Profiles')),
                       const SizedBox(height: 18),
                       const _DoctorProfileList(),
                       const SizedBox(height: 48),
-                      const _SectionHeading('Categories'),
+                      _SectionHeading(context.tr('Categories')),
                       const SizedBox(height: 20),
                       const _ServiceList(services: _primaryServices),
                       const SizedBox(height: 26),
@@ -245,12 +246,12 @@ class _ClinicInfoCard extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
                 child: Column(
                   children: [
-                    const _StatusStrip(),
+                    _StatusStrip(),
                     const SizedBox(height: 16),
                     _InfoRow(
                       icon: Icons.location_on,
                       iconColor: Color(0xFFD71920),
-                      title: 'Address',
+                      title: context.tr('Address'),
                       value:
                           'Chindwin street,Mingalardipa quarter,\nPopba Thiri Township,Nay Pyi Taw',
                     ),
@@ -258,14 +259,14 @@ class _ClinicInfoCard extends StatelessWidget {
                     _InfoRow(
                       icon: Icons.phone,
                       iconColor: Color(0xFF0099BD),
-                      title: 'Phone',
+                      title: context.tr('Phone'),
                       value: '09-5312717, 09-965805940',
                     ),
                     SizedBox(height: 12),
                     _InfoRow(
                       icon: Icons.alarm_on_rounded,
                       iconColor: Color(0xFFFF6B00),
-                      title: 'Clinic Hours',
+                      title: context.tr('Clinic Hours'),
                       value: '8AM - 7PM',
                     ),
                     SizedBox(height: 18),
@@ -274,7 +275,7 @@ class _ClinicInfoCard extends StatelessWidget {
                         Expanded(
                           child: _ClinicActionButton(
                             icon: Icons.call_rounded,
-                            label: 'Call',
+                            label: context.tr('Call'),
                             onTap: () => _showActionMessage(
                               context,
                               'Call clinic: 09-5312717',
@@ -285,7 +286,7 @@ class _ClinicInfoCard extends StatelessWidget {
                         Expanded(
                           child: _ClinicActionButton(
                             icon: Icons.directions_rounded,
-                            label: 'Directions',
+                            label: context.tr('Directions'),
                             onTap: () => _showActionMessage(
                               context,
                               'Directions for Chindwin street, Nay Pyi Taw',
@@ -296,7 +297,7 @@ class _ClinicInfoCard extends StatelessWidget {
                         Expanded(
                           child: _ClinicActionButton(
                             icon: Icons.event_available_rounded,
-                            label: 'Book',
+                            label: context.tr('Book'),
                             highlighted: true,
                             onTap: () => Navigator.of(
                               context,
@@ -328,13 +329,13 @@ class _StatusStrip extends StatelessWidget {
         color: const Color(0xFFE8FFF5),
         borderRadius: BorderRadius.circular(18),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Icon(Icons.circle, color: Color(0xFF20A45A), size: 12),
           SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Open today',
+              context.tr('Open today'),
               style: TextStyle(
                 color: PetOwnerClinicPage.inkColor,
                 fontSize: 16,
@@ -811,7 +812,7 @@ class _ServiceItem extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                service.title,
+                context.tr(service.title),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -858,7 +859,7 @@ void _showServiceDetails(BuildContext context, _ClinicService service) {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    service.title,
+                    context.tr(service.title),
                     style: const TextStyle(
                       color: PetOwnerClinicPage.inkColor,
                       fontSize: 24,
@@ -871,7 +872,7 @@ void _showServiceDetails(BuildContext context, _ClinicService service) {
             ),
             const SizedBox(height: 16),
             Text(
-              service.description,
+              context.tr(service.description),
               style: const TextStyle(
                 color: PetOwnerClinicPage.mutedTextColor,
                 fontSize: 16,
@@ -896,8 +897,8 @@ void _showServiceDetails(BuildContext context, _ClinicService service) {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: const Text(
-                  'Continue',
+                child: Text(
+                  context.tr('Continue'),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,

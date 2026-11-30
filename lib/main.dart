@@ -5,6 +5,7 @@ import 'data/clinic_api.dart';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'doctor/doctor_portal.dart';
 import 'login/doctor_auth_api.dart';
@@ -28,6 +29,7 @@ import 'pet_owner/pet_products_page.dart';
 import 'pet_owner/pet_add_reminder_page.dart';
 import 'pet_owner/pet_reminder_page.dart';
 import 'system_admin/system_admin_portal.dart';
+import 'l10n/app_localization.dart';
 
 /// Top-level background handler for FCM messages received while the app is not
 /// in the foreground. Must be a top-level function.
@@ -46,6 +48,7 @@ Future<void> main() async {
   if (FirebaseService.instance.isAvailable) {
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   }
+  await LocaleSettings.instance.load();
   registerDatabaseStores();
   runApp(const NwayLoveVetClinicApp());
 }
@@ -66,79 +69,92 @@ class NwayLoveVetClinicApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      builder: (context, child) => DatabaseStatus(
-        child: _ClinicChatOverlay(child: child ?? const SizedBox()),
-      ),
-      title: "Nway's Love Vet Clinic",
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: const ColorScheme.light(
-          primary: Color(0xFFA1FDD8),
-          onPrimary: Color(0xFF000000),
-          surface: Color(0xFFF6F8F7),
-          onSurface: Color(0xFF000000),
+    return AnimatedBuilder(
+      animation: LocaleSettings.instance,
+      builder: (context, _) => MaterialApp(
+        builder: (context, child) => DatabaseStatus(
+          child: _ClinicChatOverlay(child: child ?? const SizedBox()),
         ),
-        // Internal Apple system-family name for SF Pro Rounded.
-        fontFamily: '.SF NS Rounded',
-        // Calendar/time-picker actions and dialog secondary actions inherit
-        // this high-contrast color. This keeps Cancel, OK, Keep, and logout
-        // dismissal buttons readable instead of mint-on-white.
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: const Color(0xFF0B5F45),
-            textStyle: const TextStyle(fontWeight: FontWeight.w800),
+        title: "Nway's Love Vet Clinic",
+        locale: LocaleSettings.instance.locale,
+        supportedLocales: AppLocalization.supportedLocales,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: const ColorScheme.light(
+            primary: Color(0xFFA1FDD8),
+            onPrimary: Color(0xFF000000),
+            surface: Color(0xFFF6F8F7),
+            onSurface: Color(0xFF000000),
           ),
+          // Internal Apple system-family name for SF Pro Rounded.
+          fontFamily: '.SF NS Rounded',
+          // Calendar/time-picker actions and dialog secondary actions inherit
+          // this high-contrast color. This keeps Cancel, OK, Keep, and logout
+          // dismissal buttons readable instead of mint-on-white.
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFF0B5F45),
+              textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+          datePickerTheme: const DatePickerThemeData(
+            headerBackgroundColor: Color(0xFFC5F7E3),
+            headerForegroundColor: Color(0xFF17211E),
+          ),
+          timePickerTheme: const TimePickerThemeData(
+            backgroundColor: Colors.white,
+            dialHandColor: Color(0xFF147D5B),
+            hourMinuteTextColor: Color(0xFF17211E),
+            dayPeriodTextColor: Color(0xFF17211E),
+          ),
+          useMaterial3: true,
         ),
-        datePickerTheme: const DatePickerThemeData(
-          headerBackgroundColor: Color(0xFFC5F7E3),
-          headerForegroundColor: Color(0xFF17211E),
-        ),
-        timePickerTheme: const TimePickerThemeData(
-          backgroundColor: Colors.white,
-          dialHandColor: Color(0xFF147D5B),
-          hourMinuteTextColor: Color(0xFF17211E),
-          dayPeriodTextColor: Color(0xFF17211E),
-        ),
-        useMaterial3: true,
+        initialRoute: LoginPage.routeName,
+        routes: {
+          LoginPage.routeName: (context) => LoginPage(
+            authApi: authApi,
+            doctorAuthApi: doctorAuthApi,
+            systemAdminAuthApi: systemAdminAuthApi,
+            staffAuthApi: staffAuthApi,
+          ),
+          DoctorPortalPage.routeName: (context) => const DoctorPortalPage(),
+          SystemAdminDashboardPage.routeName: (context) =>
+              const SystemAdminDashboardPage(),
+          StaffPortalPage.routeName: (context) => const StaffPortalPage(),
+          PetOwnerClinicPage.routeName: (context) => const PetOwnerClinicPage(),
+          PetOwnerHomePage.routeName: (context) => const PetOwnerHomePage(),
+          PetOwnerProfilePage.routeName: (context) =>
+              const PetOwnerProfilePage(),
+          AppointmentBookingPage.routeName: (context) =>
+              const AppointmentBookingPage(),
+          ContactClinicPage.routeName: (context) => const ContactClinicPage(),
+          MyAppointmentsPage.routeName: (context) => const MyAppointmentsPage(),
+          MyQueuePage.routeName: (context) => const MyQueuePage(),
+          QueueHistoryPage.routeName: (context) => const QueueHistoryPage(),
+          FirstAidInformationPage.routeName: (context) =>
+              const FirstAidInformationPage(),
+          HistoryPage.routeName: (context) => const HistoryPage(),
+          HomeVisitBookingPage.routeName: (context) =>
+              const HomeVisitBookingPage(),
+          MyHomeVisitsPage.routeName: (context) => const MyHomeVisitsPage(),
+          MedicalServicesPage.routeName: (context) =>
+              const MedicalServicesPage(),
+          PetCareServicesPage.routeName: (context) =>
+              const PetCareServicesPage(),
+          MyServiceBookingsPage.routeName: (context) =>
+              const MyServiceBookingsPage(),
+          PetProfilePage.routeName: (context) => const PetProfilePage(),
+          PetProductsPage.routeName: (context) => const PetProductsPage(),
+          ProductDetailsPage.routeName: (context) => const ProductDetailsPage(),
+          PetAddReminderPage.routeName: (context) => const PetAddReminderPage(),
+          PetReminderPage.routeName: (context) => const PetReminderPage(),
+        },
       ),
-      initialRoute: LoginPage.routeName,
-      routes: {
-        LoginPage.routeName: (context) => LoginPage(
-          authApi: authApi,
-          doctorAuthApi: doctorAuthApi,
-          systemAdminAuthApi: systemAdminAuthApi,
-          staffAuthApi: staffAuthApi,
-        ),
-        DoctorPortalPage.routeName: (context) => const DoctorPortalPage(),
-        SystemAdminDashboardPage.routeName: (context) =>
-            const SystemAdminDashboardPage(),
-        StaffPortalPage.routeName: (context) => const StaffPortalPage(),
-        PetOwnerClinicPage.routeName: (context) => const PetOwnerClinicPage(),
-        PetOwnerHomePage.routeName: (context) => const PetOwnerHomePage(),
-        PetOwnerProfilePage.routeName: (context) => const PetOwnerProfilePage(),
-        AppointmentBookingPage.routeName: (context) =>
-            const AppointmentBookingPage(),
-        ContactClinicPage.routeName: (context) => const ContactClinicPage(),
-        MyAppointmentsPage.routeName: (context) => const MyAppointmentsPage(),
-        MyQueuePage.routeName: (context) => const MyQueuePage(),
-        QueueHistoryPage.routeName: (context) => const QueueHistoryPage(),
-        FirstAidInformationPage.routeName: (context) =>
-            const FirstAidInformationPage(),
-        HistoryPage.routeName: (context) => const HistoryPage(),
-        HomeVisitBookingPage.routeName: (context) =>
-            const HomeVisitBookingPage(),
-        MyHomeVisitsPage.routeName: (context) => const MyHomeVisitsPage(),
-        MedicalServicesPage.routeName: (context) => const MedicalServicesPage(),
-        PetCareServicesPage.routeName: (context) => const PetCareServicesPage(),
-        MyServiceBookingsPage.routeName: (context) =>
-            const MyServiceBookingsPage(),
-        PetProfilePage.routeName: (context) => const PetProfilePage(),
-        PetProductsPage.routeName: (context) => const PetProductsPage(),
-        ProductDetailsPage.routeName: (context) => const ProductDetailsPage(),
-        PetAddReminderPage.routeName: (context) => const PetAddReminderPage(),
-        PetReminderPage.routeName: (context) => const PetReminderPage(),
-      },
     );
   }
 }
@@ -174,6 +190,11 @@ class _ClinicChatOverlayState extends State<_ClinicChatOverlay> {
         fit: StackFit.expand,
         children: [
           widget.child,
+          const Positioned(
+            top: 6,
+            right: 10,
+            child: SafeArea(child: _LanguageMenu()),
+          ),
           if (showChat)
             Positioned(
               right: _right.clamp(8, constraints.maxWidth - 68),
@@ -246,4 +267,39 @@ class _ClinicChatOverlayState extends State<_ClinicChatOverlay> {
       ),
     );
   }
+}
+
+class _LanguageMenu extends StatelessWidget {
+  const _LanguageMenu();
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white.withValues(alpha: 0.94),
+    elevation: 3,
+    borderRadius: BorderRadius.circular(22),
+    child: PopupMenuButton<String>(
+      tooltip: context.tr('Language'),
+      onSelected: LocaleSettings.instance.setLanguage,
+      itemBuilder: (context) => [
+        PopupMenuItem(value: 'en', child: Text(context.tr('English'))),
+        PopupMenuItem(value: 'my', child: Text(context.tr('Myanmar'))),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.language_rounded, size: 18),
+            const SizedBox(width: 6),
+            Text(
+              LocaleSettings.instance.locale.languageCode == 'my'
+                  ? 'မြန်မာ'
+                  : 'EN',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

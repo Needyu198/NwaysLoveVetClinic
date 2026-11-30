@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 
 import '../doctor/doctor_portal.dart';
 import 'appointment_booking_page.dart';
@@ -161,8 +162,8 @@ class _HomeContentState extends State<_HomeContent> {
           sliver: SliverList.list(
             children: [
               _SectionTitle(
-                title: 'Reminders',
-                subtitle: 'Care tasks',
+                title: context.tr('Reminders'),
+                subtitle: context.tr('Care tasks'),
                 onSeeAll: () =>
                     Navigator.of(context).pushNamed(PetReminderPage.routeName),
               ),
@@ -170,10 +171,11 @@ class _HomeContentState extends State<_HomeContent> {
               if (reminders.isEmpty)
                 _EmptyHomeCard(
                   icon: Icons.notifications_none_rounded,
-                  title: 'No reminders yet',
-                  detail:
-                      'Add a reminder to stay on top of your pet\u2019s care.',
-                  actionLabel: 'Add reminder',
+                  title: context.tr('No reminders yet'),
+                  detail: context.tr(
+                    'Add a reminder to stay on top of your pet’s care.',
+                  ),
+                  actionLabel: context.tr('Add reminder'),
                   onAction: () => Navigator.of(
                     context,
                   ).pushNamed(PetAddReminderPage.routeName),
@@ -198,8 +200,8 @@ class _HomeContentState extends State<_HomeContent> {
                 ],
               const SizedBox(height: 10),
               _SectionTitle(
-                title: 'Appointments',
-                subtitle: 'Upcoming clinic visits',
+                title: context.tr('Appointments'),
+                subtitle: context.tr('Upcoming clinic visits'),
                 onSeeAll: () => Navigator.of(
                   context,
                 ).pushNamed(MyAppointmentsPage.routeName),
@@ -208,7 +210,7 @@ class _HomeContentState extends State<_HomeContent> {
               if (appointments.isEmpty)
                 _EmptyHomeCard(
                   icon: Icons.event_available_rounded,
-                  title: 'No upcoming appointments',
+                  title: context.tr('No upcoming appointments'),
                   detail: 'Book a visit with the clinic for your pet.',
                   actionLabel: 'Book appointment',
                   onAction: () => Navigator.of(
@@ -233,8 +235,8 @@ class _HomeContentState extends State<_HomeContent> {
                 ],
               const SizedBox(height: 10),
               _SectionTitle(
-                title: 'Info Sharing',
-                subtitle: 'Latest posts from the clinic',
+                title: context.tr('Info Sharing'),
+                subtitle: context.tr('Latest posts from the clinic'),
                 actionKey: const ValueKey('home-info-sharing-arrow'),
                 onSeeAll: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
@@ -246,7 +248,7 @@ class _HomeContentState extends State<_HomeContent> {
               if (DoctorPostStore.instance.posts.isEmpty)
                 _EmptyHomeCard(
                   icon: Icons.campaign_rounded,
-                  title: 'No posts yet',
+                  title: context.tr('No posts yet'),
                   detail: 'Health tips and clinic updates will appear here.',
                 )
               else

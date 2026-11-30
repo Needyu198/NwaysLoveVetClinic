@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 
 import 'appointment_booking_page.dart';
 import 'pet_owner_clinic_page.dart';
@@ -78,11 +79,11 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                     ),
                     const SizedBox(height: 16),
                     _FeatureSection(
-                      title: 'Medical Summary',
+                      title: context.tr('Medical Summary'),
                       children: [
                         _FeatureRow(
                           icon: Icons.verified_rounded,
-                          title: 'Vaccines',
+                          title: context.tr('Vaccines'),
                           color: Color(0xFF18A77B),
                           leading: _FeatureAssetIcon(
                             asset: 'assets/photos/icon/pet_vaccine.png',
@@ -96,7 +97,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.medication_rounded,
-                          title: 'Treatments',
+                          title: context.tr('Treatments'),
                           color: Color(0xFF8B3DFF),
                           leading: _FeatureAssetIcon(
                             asset: 'assets/photos/icon/pet_treatment.png',
@@ -110,7 +111,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.assignment_rounded,
-                          title: 'Records',
+                          title: context.tr('Records'),
                           color: Color(0xFF69717F),
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -122,11 +123,11 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                     ),
                     const SizedBox(height: 16),
                     _FeatureSection(
-                      title: 'Account',
+                      title: context.tr('Account'),
                       children: [
                         _FeatureRow(
                           icon: Icons.location_on_rounded,
-                          title: 'Saved Addresses',
+                          title: context.tr('Saved Addresses'),
                           subtitle: owner.address,
                           color: const Color(0xFF18A77B),
                           onTap: () => Navigator.of(context).push(
@@ -137,7 +138,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.notifications_rounded,
-                          title: 'Notification Settings',
+                          title: context.tr('Notification Settings'),
                           color: Color(0xFFEF5B4E),
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -147,7 +148,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.lock_reset_rounded,
-                          title: 'Change Password',
+                          title: context.tr('Change Password'),
                           color: const Color(0xFF2F80FF),
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -157,7 +158,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.support_agent_rounded,
-                          title: 'Help & Support',
+                          title: context.tr('Help & Support'),
                           color: Color(0xFF8B3DFF),
                           leading: _FeatureAssetIcon(
                             asset: 'assets/photos/icon/help_support.png',
@@ -171,7 +172,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                         ),
                         _FeatureRow(
                           icon: Icons.logout_rounded,
-                          title: 'Log Out',
+                          title: context.tr('Log Out'),
                           color: Color(0xFFFF1E17),
                           destructive: true,
                           onTap: () => confirmProfileLogout(context),
@@ -221,7 +222,7 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
     );
     if (saved == true && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile updated successfully')),
+        SnackBar(content: Text(context.tr('Profile updated successfully'))),
       );
     }
   }
@@ -325,7 +326,7 @@ class _OwnerInfoCard extends StatelessWidget {
             key: const ValueKey('owner-edit-profile'),
             onPressed: onEdit,
             icon: const Icon(Icons.edit_rounded, size: 17),
-            label: const Text('Edit Profile'),
+            label: Text(context.tr('Edit Profile')),
           ),
         ),
       ],
@@ -373,7 +374,10 @@ class _QuickActions extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text('Quick Actions', style: PetOwnerProfileStyles.sectionTitle),
+      Text(
+        context.tr('Quick Actions'),
+        style: PetOwnerProfileStyles.sectionTitle,
+      ),
       const SizedBox(height: 12),
       Row(
         children: [
@@ -445,14 +449,14 @@ class _MyPetsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _FeatureSection(
-    title: 'My Pets',
+    title: context.tr('My Pets'),
     action: TextButton.icon(
       key: const ValueKey('profile-add-pet'),
       onPressed: () => Navigator.of(
         context,
       ).push(MaterialPageRoute<void>(builder: (_) => const AddPetPage())),
       icon: const Icon(Icons.add_rounded),
-      label: const Text('Add Pet'),
+      label: Text(context.tr('Add Pet')),
       style: TextButton.styleFrom(
         foregroundColor: PetOwnerProfileStyles.ink,
         textStyle: PetOwnerProfileStyles.actionLabel,
@@ -516,7 +520,7 @@ class _UpcomingAppointmentsSection extends StatelessWidget {
             .toList()
           ..sort((a, b) => a.date.compareTo(b.date));
     return _FeatureSection(
-      title: 'Upcoming Appointments',
+      title: context.tr('Upcoming Appointments'),
       action: upcoming.isEmpty
           ? null
           : TextButton(
@@ -527,7 +531,7 @@ class _UpcomingAppointmentsSection extends StatelessWidget {
                 foregroundColor: PetOwnerProfileStyles.ink,
                 textStyle: PetOwnerProfileStyles.actionLabel,
               ),
-              child: const Text('View All'),
+              child: Text(context.tr('View All')),
             ),
       children: upcoming.isEmpty
           ? [
