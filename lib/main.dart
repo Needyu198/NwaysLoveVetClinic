@@ -31,6 +31,8 @@ import 'pet_owner/pet_reminder_page.dart';
 import 'system_admin/system_admin_portal.dart';
 import 'l10n/app_localization.dart';
 
+final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
+
 /// Top-level background handler for FCM messages received while the app is not
 /// in the foreground. Must be a top-level function.
 @pragma('vm:entry-point')
@@ -75,6 +77,7 @@ class NwayLoveVetClinicApp extends StatelessWidget {
         builder: (context, child) => DatabaseStatus(
           child: _ClinicChatOverlay(child: child ?? const SizedBox()),
         ),
+        navigatorKey: _rootNavigatorKey,
         title: "Nway's Love Vet Clinic",
         locale: LocaleSettings.instance.locale,
         supportedLocales: AppLocalization.supportedLocales,
@@ -219,12 +222,12 @@ class _ClinicChatOverlayState extends State<_ClinicChatOverlay> {
                   shape: const CircleBorder(),
                   child: InkWell(
                     customBorder: const CircleBorder(),
-                    onTap: () => Navigator.of(context).push(
+                    onTap: () => _rootNavigatorKey.currentState?.push(
                       MaterialPageRoute<void>(
                         builder: (_) => const ClinicAiChatPage(),
                       ),
                     ),
-                    child: const SizedBox(
+                    child: SizedBox(
                       width: 60,
                       height: 60,
                       child: Semantics(
