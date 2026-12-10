@@ -177,8 +177,19 @@ class _StaffProfilePageState extends State<StaffProfilePage> {
               ),
             ),
             const SizedBox(height: 18),
-            const _ProfileSectionTitle('Account'),
+            _ProfileSectionTitle(context.tr('Account')),
             const SizedBox(height: 8),
+            _ProfileTile(
+              key: const ValueKey('staff-language-setting'),
+              icon: Icons.language_rounded,
+              title: context.tr('Language'),
+              subtitle: context.tr(
+                LocaleSettings.instance.locale.languageCode == 'my'
+                    ? 'Myanmar'
+                    : 'English',
+              ),
+              onTap: () => showLanguagePicker(context),
+            ),
             _ProfileTile(
               icon: Icons.edit_outlined,
               title: 'Edit Profile',
@@ -287,11 +298,14 @@ class _ProfileTile extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.color = _ink,
+    this.subtitle,
+    super.key,
   });
   final IconData icon;
   final String title;
   final VoidCallback onTap;
   final Color color;
+  final String? subtitle;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
@@ -306,6 +320,7 @@ class _ProfileTile extends StatelessWidget {
         title,
         style: TextStyle(color: color, fontWeight: FontWeight.w800),
       ),
+      subtitle: subtitle == null ? null : Text(subtitle!),
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: onTap,
     ),

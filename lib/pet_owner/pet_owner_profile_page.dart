@@ -126,6 +126,18 @@ class _PetOwnerProfilePageState extends State<PetOwnerProfilePage> {
                       title: context.tr('Account'),
                       children: [
                         _FeatureRow(
+                          key: const ValueKey('profile-language-setting'),
+                          icon: Icons.language_rounded,
+                          title: context.tr('Language'),
+                          subtitle: context.tr(
+                            LocaleSettings.instance.locale.languageCode == 'my'
+                                ? 'Myanmar'
+                                : 'English',
+                          ),
+                          color: const Color(0xFF147D5B),
+                          onTap: () => showLanguagePicker(context),
+                        ),
+                        _FeatureRow(
                           icon: Icons.location_on_rounded,
                           title: context.tr('Saved Addresses'),
                           subtitle: owner.address,

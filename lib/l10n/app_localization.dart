@@ -84,6 +84,9 @@ class AppLocalization {
     'Treatments': 'ကုသမှုများ',
     'Records': 'မှတ်တမ်းများ',
     'Account': 'အကောင့်',
+    'Account Setting': 'အကောင့် ဆက်တင်များ',
+    'Staff Profile': 'ဝန်ထမ်း ကိုယ်ရေးအချက်အလက်',
+    'Clinic Assistant': 'ဆေးခန်း အကူအညီပေးသူ',
     'Saved Addresses': 'သိမ်းဆည်းထားသော လိပ်စာများ',
     'Notification Settings': 'အကြောင်းကြားချက် ဆက်တင်များ',
     'Change Password': 'စကားဝှက် ပြောင်းရန်',
@@ -265,4 +268,38 @@ class AppLocalization {
 extension AppLocalizationContext on BuildContext {
   AppLocalization get strings => AppLocalization(Localizations.localeOf(this));
   String tr(String english) => strings.text(english);
+}
+
+Future<void> showLanguagePicker(BuildContext context) async {
+  final current = LocaleSettings.instance.locale.languageCode;
+  final languageCode = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheetContext) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ListTile(
+            leading: current == 'en'
+                ? const Icon(Icons.check_rounded)
+                : const SizedBox(width: 24),
+            title: const Text('English'),
+            onTap: () => Navigator.of(sheetContext).pop('en'),
+          ),
+          ListTile(
+            leading: current == 'my'
+                ? const Icon(Icons.check_rounded)
+                : const SizedBox(width: 24),
+            title: const Text('မြန်မာ'),
+            onTap: () => Navigator.of(sheetContext).pop('my'),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
+    ),
+  );
+
+  if (languageCode != null) {
+    await LocaleSettings.instance.setLanguage(languageCode);
+  }
 }

@@ -78,6 +78,7 @@ flutter:
     - assets/photos/logoandphoto/
     - assets/photos/logo/
     - assets/photos/icon/
+    - assets/photos/icon/clinic_chat_assistant.png
     - assets/payments/kbzpay_logo.png
     - assets/payments/kbzpay_temporary_qr_50000.png
 

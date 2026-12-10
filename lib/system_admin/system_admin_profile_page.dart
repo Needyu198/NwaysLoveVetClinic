@@ -55,6 +55,17 @@ class AdminProfileTab extends StatelessWidget {
                   Text(context.tr('Account'), style: _adminHeroStyle),
                   const SizedBox(height: 12),
                   _AdminProfileTile(
+                    icon: Icons.language_rounded,
+                    title: 'Language',
+                    subtitle: context.tr(
+                      LocaleSettings.instance.locale.languageCode == 'my'
+                          ? 'Myanmar'
+                          : 'English',
+                    ),
+                    keyValue: 'admin-language-setting',
+                    onTap: () => showLanguagePicker(context),
+                  ),
+                  _AdminProfileTile(
                     icon: Icons.edit_rounded,
                     title: 'Edit profile',
                     subtitle: 'Update name, email, phone and photo',

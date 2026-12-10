@@ -708,8 +708,8 @@ class _DoctorAccountSettingsCard extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Account Setting',
+        Text(
+          context.tr('Account Setting'),
           style: TextStyle(
             color: Colors.black,
             fontSize: 21,
@@ -727,6 +727,18 @@ class _DoctorAccountSettingsCard extends StatelessWidget {
               builder: (_) => const EditDoctorProfilePage(),
             ),
           ),
+        ),
+        const SizedBox(height: 14),
+        _DoctorSettingsButton(
+          key: const ValueKey('doctor-language-setting'),
+          icon: Icons.language_rounded,
+          label: context.tr('Language'),
+          statusText: context.tr(
+            LocaleSettings.instance.locale.languageCode == 'my'
+                ? 'Myanmar'
+                : 'English',
+          ),
+          onTap: () => showLanguagePicker(context),
         ),
         const SizedBox(height: 14),
         _DoctorSettingsButton(
@@ -823,7 +835,7 @@ class _DoctorSettingsButton extends StatelessWidget {
             ],
             Expanded(
               child: Text(
-                label,
+                context.tr(label),
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: foreground,
