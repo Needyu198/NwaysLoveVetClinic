@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../login/login_page.dart';

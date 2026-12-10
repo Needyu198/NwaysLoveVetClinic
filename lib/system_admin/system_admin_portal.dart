@@ -3,6 +3,7 @@ import '../data/database_sync.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../login/login_page.dart';
@@ -75,17 +76,17 @@ class _SystemAdminDashboardPageState extends State<SystemAdminDashboardPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Log out?'),
-        content: const Text('End the system administrator session?'),
+        title: Text(context.tr('Log out?')),
+        content: Text(context.tr('End the system administrator session?')),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.tr('Cancel')),
           ),
           FilledButton(
             key: const ValueKey('confirm-system-admin-logout'),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Log Out'),
+            child: Text(context.tr('Log Out')),
           ),
         ],
       ),

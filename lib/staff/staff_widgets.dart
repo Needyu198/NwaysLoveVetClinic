@@ -140,7 +140,7 @@ class _StaffMintHeader extends StatelessWidget {
         child: Row(
           children: [
             IconButton(
-              tooltip: 'Back',
+              tooltip: context.tr('Back'),
               onPressed: () => Navigator.maybePop(context),
               icon: const Icon(Icons.chevron_left_rounded, size: 28),
             ),
@@ -153,7 +153,7 @@ class _StaffMintHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    context.tr(title),
                     style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -163,7 +163,7 @@ class _StaffMintHeader extends StatelessWidget {
                   ),
                   if (subtitle != null)
                     Text(
-                      subtitle!,
+                      context.tr(subtitle!),
                       style: const TextStyle(
                         color: Color(0xFF3B5249),
                         fontSize: 13,
@@ -213,9 +213,12 @@ class _InlineHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: _titleStyle),
+              Text(context.tr(title), style: _titleStyle),
               if (subtitle != null)
-                Text(subtitle!, style: const TextStyle(color: _muted)),
+                Text(
+                  context.tr(subtitle!),
+                  style: const TextStyle(color: _muted),
+                ),
             ],
           ),
         ),
@@ -350,7 +353,7 @@ class _EmptyCard extends StatelessWidget {
       children: [
         Icon(icon, color: _muted),
         const SizedBox(width: 10),
-        Text(text, style: const TextStyle(color: _muted)),
+        Text(context.tr(text), style: const TextStyle(color: _muted)),
       ],
     ),
   );

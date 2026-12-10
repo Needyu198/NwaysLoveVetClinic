@@ -7,7 +7,7 @@ class _AdminManagementTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const _AdminSimpleHeader(title: 'Management'),
+        _AdminSimpleHeader(title: context.tr('Management')),
         Expanded(
           child: AnimatedBuilder(
             animation: Listenable.merge([
@@ -112,7 +112,7 @@ class _AdminMenuTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      context.tr(title),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -120,7 +120,7 @@ class _AdminMenuTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      subtitle,
+                      context.tr(subtitle),
                       style: const TextStyle(color: _adminMuted, fontSize: 12),
                     ),
                   ],

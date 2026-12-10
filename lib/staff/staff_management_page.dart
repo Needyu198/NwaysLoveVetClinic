@@ -10,8 +10,8 @@ class StaffManagementPage extends StatelessWidget {
     child: Column(
       children: [
         _InlineHeader(
-          title: 'Management',
-          subtitle: 'Clinic operations and patient services',
+          title: context.tr('Management'),
+          subtitle: context.tr('Clinic operations and patient services'),
           onLogoTap: onLogoTap,
         ),
         Expanded(
@@ -151,14 +151,14 @@ class _ManagementCard extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              title,
+              context.tr(title),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 4),
             Text(
-              subtitle,
+              context.tr(subtitle),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 11, color: _muted, height: 1.25),

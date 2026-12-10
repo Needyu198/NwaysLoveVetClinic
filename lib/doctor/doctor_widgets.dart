@@ -32,11 +32,11 @@ class _DoctorPageHeader extends StatelessWidget {
             key: backKey,
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            tooltip: 'Back',
+            tooltip: context.tr('Back'),
           ),
           Expanded(
             child: Text(
-              title,
+              context.tr(title),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -103,7 +103,7 @@ class _DoctorMintSection extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    title,
+                    context.tr(title),
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 21,
@@ -165,7 +165,7 @@ class _DashboardStatCard extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                label,
+                context.tr(label),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.black,
@@ -397,9 +397,17 @@ class _EmptyDoctorState extends StatelessWidget {
         children: [
           Icon(icon, size: 54, color: DoctorStyles.green),
           const SizedBox(height: 12),
-          Text(title, textAlign: TextAlign.center, style: DoctorStyles.section),
+          Text(
+            context.tr(title),
+            textAlign: TextAlign.center,
+            style: DoctorStyles.section,
+          ),
           const SizedBox(height: 5),
-          Text(message, textAlign: TextAlign.center, style: DoctorStyles.muted),
+          Text(
+            context.tr(message),
+            textAlign: TextAlign.center,
+            style: DoctorStyles.muted,
+          ),
         ],
       ),
     ),

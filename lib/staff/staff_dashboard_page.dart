@@ -142,14 +142,16 @@ class StaffDashboardPage extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '${callsDue.length} confirmation ${callsDue.length == 1 ? 'call' : 'calls'} due',
+                                        '${callsDue.length} ${context.tr(callsDue.length == 1 ? 'confirmation call' : 'confirmation calls')} ${context.tr('due')}',
                                         style: const TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.w900,
                                         ),
                                       ),
-                                      const Text(
-                                        'Appointments starting within 30 minutes',
+                                      Text(
+                                        context.tr(
+                                          'Appointments starting within 30 minutes',
+                                        ),
                                         style: TextStyle(color: _muted),
                                       ),
                                     ],
@@ -163,7 +165,7 @@ class StaffDashboardPage extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 24),
-                    const Text('Quick Actions', style: _sectionStyle),
+                    Text(context.tr('Quick Actions'), style: _sectionStyle),
                     const SizedBox(height: 12),
                     SizedBox(
                       height: 116,
@@ -219,9 +221,9 @@ class StaffDashboardPage extends StatelessWidget {
                     const SizedBox(height: 24),
                     Row(
                       children: [
-                        const Expanded(
+                        Expanded(
                           child: Text(
-                            "Today’s Appointments",
+                            context.tr("Today’s Appointments"),
                             style: _sectionStyle,
                           ),
                         ),
@@ -233,8 +235,8 @@ class StaffDashboardPage extends StatelessWidget {
                               standalone: true,
                             ),
                           ),
-                          child: const Text(
-                            'View All Appointments',
+                          child: Text(
+                            context.tr('View All Appointments'),
                             style: TextStyle(color: Colors.black, fontSize: 11),
                           ),
                         ),
@@ -349,7 +351,7 @@ class _DashboardMetric extends StatelessWidget {
       ),
     );
     final caption = Text(
-      label,
+      context.tr(label),
       textAlign: TextAlign.center,
       style: const TextStyle(
         height: 1.2,
@@ -602,7 +604,7 @@ class _QuickAction extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            label,
+            context.tr(label),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),

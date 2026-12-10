@@ -25,7 +25,7 @@ class _AdminSimpleHeader extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              title,
+              context.tr(title),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -80,7 +80,7 @@ class _AdminPageHeader extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            tooltip: 'Back',
+            tooltip: context.tr('Back'),
           ),
           if (icon != null) ...[
             CircleAvatar(
@@ -96,7 +96,7 @@ class _AdminPageHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  context.tr(title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -108,7 +108,7 @@ class _AdminPageHeader extends StatelessWidget {
                 ),
                 if (subtitle != null)
                   Text(
-                    subtitle!,
+                    context.tr(subtitle!),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -155,7 +155,7 @@ class _AdminFilterChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
       ),
       child: Text(
-        label,
+        context.tr(label),
         style: TextStyle(
           color: Colors.black,
           fontSize: 13,
@@ -181,7 +181,7 @@ class _AdminStatusBadge extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
     ),
     child: Text(
-      label,
+      context.tr(label),
       style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w800),
     ),
   );
@@ -301,11 +301,11 @@ class _AdminAlertTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                title,
+                context.tr(title),
                 style: TextStyle(color: color, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 2),
-              Text(message, style: const TextStyle(fontSize: 13)),
+              Text(context.tr(message), style: const TextStyle(fontSize: 13)),
             ],
           ),
         ),
@@ -335,13 +335,13 @@ class _AdminEmptyState extends StatelessWidget {
           Icon(icon, size: 54, color: _adminGreen),
           const SizedBox(height: 12),
           Text(
-            title,
+            context.tr(title),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 5),
           Text(
-            message,
+            context.tr(message),
             textAlign: TextAlign.center,
             style: const TextStyle(color: _adminMuted),
           ),
@@ -373,7 +373,7 @@ class _AdminInfoCard extends StatelessWidget {
               SizedBox(
                 width: 95,
                 child: Text(
-                  rows[index].$1,
+                  context.tr(rows[index].$1),
                   style: const TextStyle(color: _adminMuted),
                 ),
               ),

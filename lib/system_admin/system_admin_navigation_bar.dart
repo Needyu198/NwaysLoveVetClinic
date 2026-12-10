@@ -100,7 +100,7 @@ class _SystemAdminNavigationDestination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: item.label,
+      label: context.tr(item.label),
       button: true,
       selected: selected,
       child: Padding(
@@ -130,7 +130,7 @@ class _SystemAdminNavigationDestination extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          item.label,
+                          context.tr(item.label),
                           maxLines: 1,
                           style: const TextStyle(
                             color: Colors.black,

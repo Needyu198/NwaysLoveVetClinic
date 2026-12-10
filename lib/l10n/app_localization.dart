@@ -156,6 +156,109 @@ class AppLocalization {
     'Save Settings': 'ဆက်တင်များ သိမ်းရန်',
     'Profile updated successfully':
         'ကိုယ်ရေးအချက်အလက်ကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ',
+    // Shared role navigation and dashboards.
+    'Dashboard': 'ပင်မစာမျက်နှာ',
+    'Management': 'စီမံခန့်ခွဲမှု',
+    'Staff': 'ဝန်ထမ်း',
+    'Today Total\nAppointments': 'ယနေ့ စုစုပေါင်း ချိန်းဆိုမှုများ',
+    'Today Total Appointments': 'ယနေ့ စုစုပေါင်း ချိန်းဆိုမှုများ',
+    'Today’s Appointments': 'ယနေ့ ချိန်းဆိုမှုများ',
+    'View All Appointments': 'ချိန်းဆိုမှု အားလုံးကြည့်ရန်',
+    'Walk in': 'တိုက်ရိုက်လာရောက်မှု',
+    'Pets & Owners': 'တိရစ္ဆာန်နှင့် ပိုင်ရှင်များ',
+    'Reports': 'အစီရင်ခံစာများ',
+    'Appointments starting within 30 minutes':
+        'မိနစ် ၃၀ အတွင်း စတင်မည့် ချိန်းဆိုမှုများ',
+    'Clinic operations and patient services':
+        'ဆေးခန်းလုပ်ငန်းများနှင့် လူနာဝန်ဆောင်မှုများ',
+    'Confirm, assign and reschedule': 'အတည်ပြု၊ တာဝန်ခွဲဝေ၊ အချိန်ပြန်ညှိရန်',
+    'Manage the live clinic queue': 'ဆေးခန်းတန်းစီစာရင်းကို စီမံရန်',
+    'Inventory': 'စာရင်းလက်ကျန်',
+    'Stock, alerts and restock requests':
+        'လက်ကျန်၊ သတိပေးချက်နှင့် ပြန်လည်ဖြည့်တင်းရန် တောင်းဆိုချက်များ',
+    'Point of Sale': 'အရောင်းစနစ်',
+    'Sell products and collect payments':
+        'ပစ္စည်းရောင်းချပြီး ငွေပေးချေမှု လက်ခံရန်',
+    'Billing & Payments': 'ငွေတောင်းခံခြင်းနှင့် ငွေပေးချေမှုများ',
+    'Collect cash and reconcile QR sales':
+        'ငွေသားလက်ခံပြီး QR အရောင်းစာရင်း ညှိရန်',
+    'Medical Records': 'ဆေးမှတ်တမ်းများ',
+    'View finalized clinical records': 'အတည်ပြုပြီး ဆေးမှတ်တမ်းများ ကြည့်ရန်',
+    'Home Visits': 'အိမ်တိုင်ရာရောက် ဝန်ဆောင်မှုများ',
+    'Verify and coordinate visits': 'လာရောက်မှုများ စစ်ဆေးညှိနှိုင်းရန်',
+    'Health Posts': 'ကျန်းမာရေး ပို့စ်များ',
+    'Review published clinic content':
+        'ဆေးခန်းမှ ထုတ်ဝေထားသော အကြောင်းအရာများကို စစ်ဆေးရန်',
+    'Up Next': 'နောက်တစ်ဆင့်',
+    'No patients waiting': 'စောင့်ဆိုင်းနေသော လူနာမရှိပါ',
+    'Today’s active queue is clear.': 'ယနေ့ တန်းစီစောင့်ဆိုင်းမှု မရှိပါ။',
+    'Quick Menu': 'အမြန်မီနူး',
+    'Write a post': 'ပို့စ်ရေးရန်',
+    'Share advice with pet owners':
+        'အိမ်မွေးတိရစ္ဆာန် ပိုင်ရှင်များနှင့် အကြံပြုချက် မျှဝေရန်',
+    'Manage posts': 'ပို့စ်များ စီမံရန်',
+    'Edit, schedule, or archive':
+        'ပြင်ဆင်၊ အချိန်ဇယားသတ်မှတ်၊ သို့မဟုတ် သိမ်းဆည်းရန်',
+    'New Feeds': 'သတင်းအသစ်များ',
+    'View all': 'အားလုံးကြည့်ရန်',
+    'Waiting': 'စောင့်ဆိုင်းနေသည်',
+    'Completed': 'ပြီးစီးသည်',
+    'Publish helpful pet-care advice and it will appear here for owners.':
+        'အသုံးဝင်သော အိမ်မွေးတိရစ္ဆာန် စောင့်ရှောက်ရေး အကြံပြုချက်များ ထုတ်ဝေပါ။ ဤနေရာတွင် ဖော်ပြပါမည်။',
+    'Write your first post': 'ပထမဆုံး ပို့စ်ရေးပါ',
+    'System Overview': 'စနစ် အကျဉ်းချုပ်',
+    'Total Users': 'အသုံးပြုသူ စုစုပေါင်း',
+    'Doctors': 'ဆရာဝန်များ',
+    'Pet Owners': 'အိမ်မွေးတိရစ္ဆာန် ပိုင်ရှင်များ',
+    'Today Appts': 'ယနေ့ ချိန်းဆိုမှုများ',
+    'In Queue': 'တန်းစီနေသူများ',
+    'Pending Approvals': 'အတည်ပြုရန် စောင့်ဆိုင်းနေသည်',
+    'Doctor Verifications': 'ဆရာဝန် အတည်ပြုစစ်ဆေးမှုများ',
+    'Pending Accounts': 'စောင့်ဆိုင်းနေသော အကောင့်များ',
+    'Alerts': 'သတိပေးချက်များ',
+    'All clear': 'ပြဿနာမရှိပါ',
+    'No stock alerts.': 'လက်ကျန်ပစ္စည်း သတိပေးချက်မရှိပါ။',
+    'Low stock': 'လက်ကျန်နည်းနေသည်',
+    'Expired items': 'သက်တမ်းကုန်ပစ္စည်းများ',
+    'Recent Activity': 'လတ်တလော လုပ်ဆောင်ချက်များ',
+    'View all activity': 'လုပ်ဆောင်ချက်အားလုံး ကြည့်ရန်',
+    'Users and Roles': 'အသုံးပြုသူများနှင့် အခန်းကဏ္ဍများ',
+    'Accounts, roles and status': 'အကောင့်များ၊ အခန်းကဏ္ဍများနှင့် အခြေအနေ',
+    'Doctor Verification': 'ဆရာဝန် အတည်ပြုစစ်ဆေးခြင်း',
+    'Review applications and licenses':
+        'လျှောက်လွှာများနှင့် လိုင်စင်များကို စစ်ဆေးရန်',
+    'Audit Logs': 'စစ်ဆေးမှု မှတ်တမ်းများ',
+    'Sensitive actions and changes':
+        'အရေးကြီး လုပ်ဆောင်ချက်များနှင့် ပြောင်းလဲမှုများ',
+    'Operational Reports': 'လုပ်ငန်းဆောင်ရွက်မှု အစီရင်ခံစာများ',
+    'Appointments, queue, payments, and services':
+        'ချိန်းဆိုမှုများ၊ တန်းစီစာရင်း၊ ငွေပေးချေမှုနှင့် ဝန်ဆောင်မှုများ',
+    'Log out?': 'အကောင့်မှ ထွက်မည်လား။',
+    'End the system administrator session?':
+        'စနစ်စီမံခန့်ခွဲသူ၏ အသုံးပြုမှုကို အဆုံးသတ်မလား။',
+    'Back': 'နောက်သို့',
+    'Shift': 'အလုပ်ချိန်',
+    'Staff attendance': 'ဝန်ထမ်းတက်ရောက်မှု',
+    'Staff attendance is not yet tracked.':
+        'ဝန်ထမ်းတက်ရောက်မှုကို မှတ်တမ်းမတင်ရသေးပါ။',
+    'confirmation call': 'အတည်ပြုဖုန်းခေါ်ဆိုမှု',
+    'confirmation calls': 'အတည်ပြုဖုန်းခေါ်ဆိုမှုများ',
+    'due': 'ပြုလုပ်ရန်ရှိသည်',
+    'Edit profile': 'ကိုယ်ရေးအချက်အလက် ပြင်ဆင်ရန်',
+    'Update name, email, phone and photo':
+        'အမည်၊ အီးမေးလ်၊ ဖုန်းနှင့် ဓာတ်ပုံ ပြင်ဆင်ရန်',
+    'Change password': 'စကားဝှက် ပြောင်းရန်',
+    'Update your sign-in password': 'အကောင့်ဝင် စကားဝှက် ပြောင်းရန်',
+    'Security': 'လုံခြုံရေး',
+    'Two-factor and active sessions':
+        'နှစ်ဆင့်အတည်ပြုခြင်းနှင့် အသုံးပြုနေသော စက်များ',
+    'Notification settings': 'အကြောင်းကြားချက် ဆက်တင်များ',
+    'Choose which alerts you receive': 'လက်ခံမည့် သတိပေးချက်များကို ရွေးချယ်ပါ',
+    'This device': 'ဤစက်',
+    'Admin ID': 'စီမံခန့်ခွဲသူ ID',
+    'Role': 'အခန်းကဏ္ဍ',
+    'On': 'ဖွင့်ထားသည်',
+    'Off': 'ပိတ်ထားသည်',
   };
 }
 

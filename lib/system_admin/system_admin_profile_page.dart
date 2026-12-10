@@ -10,10 +10,10 @@ class AdminProfileTab extends StatelessWidget {
     return Column(
       children: [
         _AdminSimpleHeader(
-          title: 'Profile',
+          title: context.tr('Profile'),
           trailing: IconButton(
             key: const ValueKey('system-admin-logout'),
-            tooltip: 'Log Out',
+            tooltip: context.tr('Log Out'),
             onPressed: onLogout,
             icon: const Icon(Icons.logout_rounded),
           ),
@@ -52,7 +52,7 @@ class AdminProfileTab extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  const Text('Account', style: _adminHeroStyle),
+                  Text(context.tr('Account'), style: _adminHeroStyle),
                   const SizedBox(height: 12),
                   _AdminProfileTile(
                     icon: Icons.edit_rounded,
@@ -101,7 +101,7 @@ class AdminProfileTab extends StatelessWidget {
                     key: const ValueKey('system-admin-account-logout'),
                     onPressed: onLogout,
                     icon: const Icon(Icons.logout_rounded),
-                    label: const Text('Log Out'),
+                    label: Text(context.tr('Log Out')),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFFFF1017),
                       foregroundColor: Colors.white,
@@ -209,14 +209,14 @@ class _AdminProfileTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      context.tr(title),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     Text(
-                      subtitle,
+                      context.tr(subtitle),
                       style: const TextStyle(color: _adminMuted, fontSize: 12),
                     ),
                   ],
@@ -909,8 +909,11 @@ class _AdminNotifSwitch extends StatelessWidget {
         onChanged: onChanged,
         activeThumbColor: _adminGreen,
         secondary: Icon(icon, color: _adminGreen),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
-        subtitle: Text(subtitle),
+        title: Text(
+          context.tr(title),
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+        subtitle: Text(context.tr(subtitle)),
       ),
     ),
   );

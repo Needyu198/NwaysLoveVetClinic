@@ -49,7 +49,7 @@ class _AdminDashboardTab extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('System Overview', style: _adminHeroStyle),
+                  Text(context.tr('System Overview'), style: _adminHeroStyle),
                   const SizedBox(height: 14),
                   GridView.count(
                     crossAxisCount: 2,
@@ -96,7 +96,7 @@ class _AdminDashboardTab extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 26),
-                  const Text('Pending Approvals', style: _adminHeroStyle),
+                  Text(context.tr('Pending Approvals'), style: _adminHeroStyle),
                   const SizedBox(height: 14),
                   _AdminApprovalCard(
                     icon: Icons.verified_user_rounded,
@@ -117,7 +117,7 @@ class _AdminDashboardTab extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 26),
-                  const Text('Alerts', style: _adminHeroStyle),
+                  Text(context.tr('Alerts'), style: _adminHeroStyle),
                   const SizedBox(height: 14),
                   if (lowStock == 0 && expired == 0)
                     const _AdminAlertTile(
@@ -145,7 +145,7 @@ class _AdminDashboardTab extends StatelessWidget {
                       ),
                   ],
                   const SizedBox(height: 26),
-                  const Text('Recent Activity', style: _adminHeroStyle),
+                  Text(context.tr('Recent Activity'), style: _adminHeroStyle),
                   const SizedBox(height: 14),
                   ...AuditLogStore.instance.entries
                       .take(4)
@@ -154,7 +154,7 @@ class _AdminDashboardTab extends StatelessWidget {
                   Center(
                     child: TextButton(
                       onPressed: () => _open(context, const AdminAuditPage()),
-                      child: const Text('View all activity'),
+                      child: Text(context.tr('View all activity')),
                     ),
                   ),
                 ],
@@ -260,7 +260,7 @@ class _AdminSummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              label,
+              context.tr(label),
               style: const TextStyle(color: _adminMuted, fontSize: 13),
             ),
           ],
@@ -307,7 +307,7 @@ class _AdminApprovalCard extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Text(
-                title,
+                context.tr(title),
                 style: const TextStyle(
                   fontSize: 15.5,
                   fontWeight: FontWeight.w800,

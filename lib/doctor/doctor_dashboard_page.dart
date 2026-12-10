@@ -62,8 +62,11 @@ class DoctorDashboardPage extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const Expanded(
-                        child: Text('Up Next', style: DoctorStyles.heroSection),
+                      Expanded(
+                        child: Text(
+                          context.tr('Up Next'),
+                          style: DoctorStyles.heroSection,
+                        ),
                       ),
                       TextButton(
                         key: const ValueKey('doctor-view-all-appointments'),
@@ -73,16 +76,16 @@ class DoctorDashboardPage extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 5),
                           textStyle: const TextStyle(fontSize: 13),
                         ),
-                        child: const Text('View All Appointments'),
+                        child: Text(context.tr('View All Appointments')),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   if (upNext.isEmpty)
-                    const _EmptyDoctorState(
+                    _EmptyDoctorState(
                       icon: Icons.event_available_rounded,
-                      title: 'No patients waiting',
-                      message: 'Today’s active queue is clear.',
+                      title: context.tr('No patients waiting'),
+                      message: context.tr('Today’s active queue is clear.'),
                     )
                   else ...[
                     for (
@@ -95,7 +98,10 @@ class DoctorDashboardPage extends StatelessWidget {
                     ],
                   ],
                   const SizedBox(height: 4),
-                  const Text('Quick Menu', style: DoctorStyles.heroSection),
+                  Text(
+                    context.tr('Quick Menu'),
+                    style: DoctorStyles.heroSection,
+                  ),
                   const SizedBox(height: 16),
                   IntrinsicHeight(
                     child: Row(
@@ -105,8 +111,10 @@ class DoctorDashboardPage extends StatelessWidget {
                           child: _DashboardMenuButton(
                             key: const ValueKey('doctor-write-post'),
                             icon: Icons.edit_note_rounded,
-                            label: 'Write a post',
-                            description: 'Share advice with pet owners',
+                            label: context.tr('Write a post'),
+                            description: context.tr(
+                              'Share advice with pet owners',
+                            ),
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => const DoctorCreatePostPage(),
@@ -119,8 +127,10 @@ class DoctorDashboardPage extends StatelessWidget {
                           child: _DashboardMenuButton(
                             key: const ValueKey('doctor-manage-posts'),
                             icon: Icons.dashboard_customize_rounded,
-                            label: 'Manage posts',
-                            description: 'Edit, schedule, or archive',
+                            label: context.tr('Manage posts'),
+                            description: context.tr(
+                              'Edit, schedule, or archive',
+                            ),
                             filled: false,
                             onPressed: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
@@ -136,9 +146,9 @@ class DoctorDashboardPage extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'New Feeds',
+                          context.tr('New Feeds'),
                           style: DoctorStyles.heroSection,
                         ),
                       ),
@@ -158,7 +168,7 @@ class DoctorDashboardPage extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          child: const Text('View all'),
+                          child: Text(context.tr('View all')),
                         ),
                     ],
                   ),
@@ -270,7 +280,7 @@ class _DoctorDashboardSummary extends StatelessWidget {
                             Expanded(
                               child: _DashboardStatCard(
                                 key: const ValueKey('doctor-waiting-stat'),
-                                label: 'Waiting',
+                                label: context.tr('Waiting'),
                                 value: '$waitingCount',
                                 color: DoctorStyles.mint,
                                 onTap: onOpenWaiting,
@@ -280,7 +290,7 @@ class _DoctorDashboardSummary extends StatelessWidget {
                             Expanded(
                               child: _DashboardStatCard(
                                 key: const ValueKey('doctor-completed-stat'),
-                                label: 'Completed',
+                                label: context.tr('Completed'),
                                 value: '$completedCount',
                                 color: DoctorStyles.mint,
                                 onTap: onOpenCompleted,
@@ -296,7 +306,7 @@ class _DoctorDashboardSummary extends StatelessWidget {
                 Expanded(
                   child: _DashboardStatCard(
                     key: const ValueKey('doctor-total-stat'),
-                    label: 'Today Total Appointments',
+                    label: context.tr('Today Total Appointments'),
                     value: '$totalCount',
                     color: DoctorStyles.mint,
                     onTap: onOpenToday,
@@ -379,7 +389,7 @@ class _DashboardMenuButton extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                label,
+                context.tr(label),
                 style: const TextStyle(
                   fontSize: 18,
                   height: 1.1,
@@ -389,7 +399,7 @@ class _DashboardMenuButton extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                description,
+                context.tr(description),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -437,8 +447,8 @@ class _DashboardFeedEmptyState extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
-          'No posts yet',
+        Text(
+          context.tr('No posts yet'),
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w900,
@@ -446,8 +456,10 @@ class _DashboardFeedEmptyState extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'Publish helpful pet-care advice and it will appear here for owners.',
+        Text(
+          context.tr(
+            'Publish helpful pet-care advice and it will appear here for owners.',
+          ),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 13.5,
@@ -459,7 +471,7 @@ class _DashboardFeedEmptyState extends StatelessWidget {
         FilledButton.icon(
           onPressed: onWrite,
           icon: const Icon(Icons.edit_note_rounded),
-          label: const Text('Write your first post'),
+          label: Text(context.tr('Write your first post')),
           style: FilledButton.styleFrom(
             backgroundColor: DoctorStyles.mint,
             foregroundColor: Colors.black,

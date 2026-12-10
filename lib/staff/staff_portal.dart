@@ -6,6 +6,7 @@ import '../payments/payment_qr.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../l10n/app_localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -117,7 +118,9 @@ class _StaffPortalPageState extends State<StaffPortalPage> {
                       child: Semantics(
                         selected: _index == i,
                         button: true,
-                        label: const ['Dashboard', 'Management', 'Profile'][i],
+                        label: context.tr(
+                          const ['Dashboard', 'Management', 'Profile'][i],
+                        ),
                         child: Material(
                           color: _index == i
                               ? const Color(0xFFF5F8F6)
@@ -159,11 +162,13 @@ class _StaffPortalPageState extends State<StaffPortalPage> {
                                     const SizedBox(width: 6),
                                     Flexible(
                                       child: Text(
-                                        const [
-                                          'Dashboard',
-                                          'Management',
-                                          'Profile',
-                                        ][i],
+                                        context.tr(
+                                          const [
+                                            'Dashboard',
+                                            'Management',
+                                            'Profile',
+                                          ][i],
+                                        ),
                                         maxLines: 1,
                                         style: const TextStyle(
                                           color: Colors.black,
